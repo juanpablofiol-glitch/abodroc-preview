@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoSoluciones - Proyecto Branding | ABODROC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           VARIABLES Y BASE
+           ============================================ */
+        :root {
+            --color-primary: #000000;
+            --color-accent: #C9A227;
+            --color-accent-hover: #B08D1F;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8F8F8;
+            --bg-card: #FFFFFF;
+            --text-black: #000000;
+            --text-gray: #666666;
+            --text-gray-light: #999999;
+            --border-color: #E5E5E5;
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --font-family: 'Lexend', sans-serif;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-white);
+            color: var(--text-black);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================
+           NAVEGACIÓN
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-placeholder {
+            width: 100px;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--text-black);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-black);
+            transition: color var(--transition-fast);
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            border: none;
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--bg-white);
+        }
+
+        .btn-primary:hover {
+            background: #333333;
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           HEADER DEL PROYECTO
+           ============================================ */
+        .proyecto-header {
+            padding: 140px 0 60px;
+            background: var(--bg-light);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-volver:hover {
+            color: var(--color-accent);
+        }
+
+        .proyecto-categoria {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--color-accent);
+            color: var(--bg-white);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .proyecto-header h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-black);
+            letter-spacing: -1px;
+        }
+
+        .proyecto-resumen {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           GALERÍA DEL PROYECTO
+           ============================================ */
+        .proyecto-galeria {
+            padding: 60px 0;
+            background: var(--bg-white);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .galeria-item {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .galeria-item.grande {
+            grid-column: span 2;
+            aspect-ratio: 21/9;
+        }
+
+        .galeria-item:not(.grande):not(.ancha) {
+            aspect-ratio: 4/3;
+        }
+
+        .galeria-item.ancha {
+            grid-column: span 2;
+            aspect-ratio: 21/9;
+        }
+
+        /* Overlay en galería */
+        .galeria-item::after {
+            content: '🔍 Ampliar';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .galeria-item:hover::after {
+            opacity: 1;
+        }
+
+        /* ============================================
+           DESCRIPCIÓN DEL PROYECTO
+           ============================================ */
+        .proyecto-descripcion {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .descripcion-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .descripcion-info h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text-black);
+        }
+
+        .descripcion-info p {
+            font-size: 16px;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .descripcion-info h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 32px 0 16px;
+            color: var(--text-black);
+        }
+
+        .servicios-lista {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .servicios-lista li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            font-size: 15px;
+            color: var(--text-gray);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .servicios-lista li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .descripcion-detalles {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .detalle-box {
+            background: var(--bg-white);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .detalle-box:hover {
+            box-shadow: var(--shadow-card);
+            transform: translateY(-2px);
+        }
+
+        .detalle-box h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-gray-light);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .detalle-box p {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-black);
+        }
+
+        /* ============================================
+           NAVEGACIÓN ENTRE PROYECTOS
+           ============================================ */
+        .proyecto-nav {
+            padding: 60px 0;
+            background: var(--bg-white);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-proyectos {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .nav-anterior,
+        .nav-siguiente {
+            padding: 32px;
+            background: var(--bg-light);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            flex: 1;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-anterior:hover,
+        .nav-siguiente:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .nav-siguiente {
+            text-align: right;
+        }
+
+        .nav-anterior span,
+        .nav-siguiente span {
+            display: block;
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-anterior strong,
+        .nav-siguiente strong {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-black);
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .nav-anterior:hover strong,
+        .nav-siguiente:hover strong {
+            color: var(--color-accent);
+        }
+
+        /* Flechas */
+        .nav-anterior::before {
+            content: '←';
+            margin-right: 8px;
+            color: var(--color-accent);
+        }
+
+        .nav-siguiente::after {
+            content: '→';
+            margin-left: 8px;
+            color: var(--color-accent);
+        }
+
+        /* ============================================
+           FOOTER SIMPLE
+           ============================================ */
+        .footer-simple {
+            background: var(--color-primary);
+            color: var(--bg-white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-simple p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           LIGHTBOX (Modal para imágenes)
+           ============================================ */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox-close:hover {
+            opacity: 1;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .galeria-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .galeria-item.grande,
+            .galeria-item.ancha {
+                grid-column: span 1;
+                aspect-ratio: 4/3;
+            }
+
+            .descripcion-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .descripcion-detalles {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .nav-proyectos {
+                flex-direction: column;
+            }
+
+            .nav-siguiente {
+                text-align: left;
+            }
+
+            .proyecto-header h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .descripcion-detalles {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-anterior,
+            .nav-siguiente {
+                padding: 24px;
+            }
+        }
+
+        /* Preview banner */
+        .preview-banner {
+            background: var(--color-accent);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 9998;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo-placeholder">ABODROC</div>
+            <ul class="nav-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Servicios</a></li>
+                <li><a href="#">Trabajos</a></li>
+                <li><a href="#">Nosotros</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+            <a href="#" class="btn btn-primary">Cotizar proyecto</a>
+        </div>
+    </nav>
+
+    <!-- Header del Proyecto -->
+    <section class="proyecto-header">
+        <div class="container">
+            <a href="preview_trabajos.html" class="btn-volver">← Volver a trabajos</a>
+            <span class="proyecto-categoria">Branding & Identidad Visual</span>
+            <h1>TecnoSoluciones</h1>
+            <p class="proyecto-resumen">Rediseño completo de identidad visual para empresa líder en soluciones tecnológicas, incluyendo logo, paleta de colores, papelería y manual de marca.</p>
+        </div>
+    </section>
+
+    <!-- Galería del Proyecto -->
+    <section class="proyecto-galeria">
+        <div class="container">
+            <div class="galeria-grid">
+                <div class="galeria-item grande" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=600&fit=crop" alt="Vista principal del branding">
+                </div>
+                <div class="galeria-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&h=450&fit=crop" alt="Logo y variaciones">
+                </div>
+                <div class="galeria-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?w=600&h=450&fit=crop" alt="Aplicación en papelería">
+                </div>
+                <div class="galeria-item ancha" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200&h=500&fit=crop" alt="Mockups completos">
+                </div>
+                <div class="galeria-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&h=450&fit=crop" alt="Tarjetas de presentación">
+                </div>
+                <div class="galeria-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&h=450&fit=crop" alt="Merchandising">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Descripción del Proyecto -->
+    <section class="proyecto-descripcion">
+        <div class="container">
+            <div class="descripcion-grid">
+                <div class="descripcion-info">
+                    <h2>Sobre el proyecto</h2>
+                    <p>TecnoSoluciones nos contactó con un desafío complejo: renovar completamente su imagen corporativa para reflejar su evolución de startup tecnológica a empresa consolidada del sector. Su identidad anterior no transmitía la solidez y profesionalismo que habían alcanzado tras 10 años en el mercado.</p>
+
+                    <p>Realizamos un profundo análisis de su posicionamiento actual, competidores directos y audiencia objetivo. Descubrimos que necesitaban una imagen que comunicara <strong>innovación, confianza y cercanía</strong> simultáneamente.</p>
+
+                    <p>El resultado fue un sistema de identidad versátil y moderno, con una paleta que combina azules tecnológicos con acentos cálidos que humanizan la marca. El nuevo logo es minimalista pero memorable, con una tipografía custom que refleja precisión y dinamismo.</p>
+
+                    <h3>Servicios proporcionados</h3>
+                    <ul class="servicios-lista">
+                        <li>Investigación y estrategia de marca</li>
+                        <li>Diseño de logo y sistema de identidad visual</li>
+                        <li>Manual de marca completo (60 páginas)</li>
+                        <li>Diseño de papelería corporativa</li>
+                        <li>Mockups y aplicaciones digitales</li>
+                        <li>Template para redes sociales</li>
+                    </ul>
+
+                    <h3>Resultados</h3>
+                    <p>Tras el lanzamiento de la nueva identidad, TecnoSoluciones reportó un <strong>incremento del 40% en la percepción de profesionalismo</strong> según encuestas a clientes, y un aumento significativo en el engagement de sus comunicaciones digitales.</p>
+                </div>
+
+                <div class="descripcion-detalles">
+                    <div class="detalle-box">
+                        <h4>Cliente</h4>
+                        <p>TecnoSoluciones S.A.</p>
+                    </div>
+                    <div class="detalle-box">
+                        <h4>Año</h4>
+                        <p>2025</p>
+                    </div>
+                    <div class="detalle-box">
+                        <h4>Industria</h4>
+                        <p>Tecnología / Software</p>
+                    </div>
+                    <div class="detalle-box">
+                        <h4>Duración</h4>
+                        <p>3 meses</p>
+                    </div>
+                    <div class="detalle-box">
+                        <h4>Equipo</h4>
+                        <p>Mariano, Juan Pablo + 2 diseñadores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación entre proyectos -->
+    <section class="proyecto-nav">
+        <div class="container">
+            <div class="nav-proyectos">
+                <a href="#" class="nav-anterior" onclick="event.preventDefault(); alert('Anterior: Moda Express')">
+                    <span>Proyecto anterior</span>
+                    <strong>Moda Express</strong>
+                </a>
+                <a href="#" class="nav-siguiente" onclick="event.preventDefault(); alert('Siguiente: Hotel Patagonia')">
+                    <span>Siguiente proyecto</span>
+                    <strong>Hotel Patagonia</strong>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-simple">
+        <div class="container">
+            <p>&copy; 2026 ABODROC. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="Imagen ampliada" id="lightbox-img">
+    </div>
+
+    <div class="preview-banner">
+        🎨 PREVIEW: Click en cualquier imagen para ampliar | Navegación funcional entre proyectos
+    </div>
+
+    <script>
+        // Lightbox functionality
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Animación de entrada
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.galeria-item, .detalle-box');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            items.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(30px)';
+                item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
